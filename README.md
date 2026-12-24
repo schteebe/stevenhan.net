@@ -1,11 +1,10 @@
 # stevenhan.net
 
-Personal one-page site for **Steven X. Han** - a dark, kinetic landing page built as a
-fast static document.
+Landing page for **Steven X. Han**. Half black, half white, with the edge following the
+pointer. A few small tools are hidden on the black side.
 
 - **Vite + TypeScript**, no UI framework - the content is authored directly in `index.html`.
-- Near-zero JavaScript: the page renders and reads fully without it; the only script is the
-  cycling role animation, which respects `prefers-reduced-motion`.
+- One small script moves the edge, and respects `prefers-reduced-motion`.
 - Agent- and SEO-friendly: real semantic HTML, Open Graph / Twitter cards, JSON-LD structured
   data, a `sitemap.xml`, and an [`llms.txt`](public/llms.txt) profile for AI agents.
 

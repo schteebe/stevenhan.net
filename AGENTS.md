@@ -4,18 +4,18 @@ Guidance for AI coding agents working in this repository. (Human-facing docs: `R
 
 ## What this is
 
-The source for **stevenhan.net** - Steven X. Han's personal one-page site. It is a
-single, static, content-in-the-HTML landing page: a dark, kinetic hero with a
-cycling role, a short tagline, and a list of small web tools. There is no backend
-and no client-side router.
+The source for **stevenhan.net** - Steven X. Han's landing page. It is not a portfolio:
+visitors see his name, Email and LinkedIn, and nothing else. The page is half black, half
+white, and the edge follows the pointer. Four small tools are hidden as black text on the
+black side, for people to find. There is no backend and no client-side router.
 
 ## Stack
 
 - **Vite** + **TypeScript**. No UI framework - the page is authored directly in `index.html`.
-- Vanilla CSS in `src/styles.css` (custom properties, `clamp()`, CSS grid, keyframe reveals).
-- One small progressive-enhancement script, `src/main.ts` (the role flipper). The page
-  is fully readable with JavaScript disabled.
-- Fonts: Space Grotesk / Instrument Sans / Newsreader via Google Fonts.
+- Vanilla CSS in `src/styles.css`.
+- One small script, `src/main.ts`, moves the edge. The name and contact links work with
+  JavaScript disabled; the hidden links need it.
+- Font: Overpass, self-hosted in `src/fonts/` (SIL Open Font License).
 - Analytics: Google Analytics + Microsoft Clarity (snippets in `index.html`), plus
   Vercel Web Analytics (`inject()` in `src/main.ts`).
 
@@ -23,7 +23,7 @@ and no client-side router.
 
 ```
 index.html            # the entire page: content + meta/OG/JSON-LD + analytics
-src/main.ts           # role flipper (enhancement only)
+src/main.ts           # moves the black/white edge
 src/styles.css        # all styles
 public/               # copied verbatim to the site root at build time
   llms.txt            # machine-readable profile for LLMs/agents
@@ -45,14 +45,13 @@ vercel.json           # Vercel build/output + caching & security headers
 
 - **Content lives in `index.html`.** Keep it there (not injected by JS) so crawlers and
   AI agents see it without executing scripts.
-- **Keep JS optional.** Anything in `src/main.ts` must be a non-essential enhancement and
-  must respect `prefers-reduced-motion`.
-- **One accent colour.** Amber (`--amber`, `#e8a33d`) on warm near-black. Do not introduce
-  new accent hues; tint neutrals toward the palette.
+- **Keep it minimal.** No visible copy beyond the name and the two contact links, and do not
+  make the tools prominent. They must stay reachable by mouse, touch and keyboard.
+- Respect `prefers-reduced-motion` in `src/main.ts`.
+- **Pure black and white only.** `#000` and `#fff`, no accent colour and no greys.
+- The resting edge is set twice: `REST` in `src/main.ts` and `scaleX()` on `.white` in
+  `src/styles.css`. Keep them in step.
 - **Never use em dashes or en dashes** in content; use a normal hyphen.
-- If you change the roles list, update all three copies: `ROLES` in `src/main.ts`, the
-  initial visible `.flip__word` in `index.html` (which must equal `ROLES[0]`), and the
-  `.sr-only` fallback sentence in `index.html`.
 - Keep the two structured-data blocks in `index.html` (Person + ItemList) and
   `public/llms.txt` in sync with the visible content.
 - **Hosted on Vercel.** Every push to `main` auto-deploys (Vite preset via `vercel.json`);
